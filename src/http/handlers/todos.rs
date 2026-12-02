@@ -2,6 +2,7 @@ use laravel::auth::Authenticated;
 use laravel::inertia::{self, Page, props};
 use laravel::model::{create, update};
 use laravel::prelude::*;
+use serde::{Deserialize, Serialize};
 
 use crate::models::{Todo, TodoPolicy, User};
 
@@ -23,15 +24,40 @@ pub struct EditTodo {
     pub completed: bool,
 }
 
+#[derive(Serialize, Deserialize, Enum, Clone, Copy)]
+#[serde(rename_all = "snake_case")]
+pub enum Status {
+    Active,
+    Completed,
+}
+
+#[laravel::query]
+pub struct TodoFilters {
+    status: Option<Status>,
+}
+
 #[laravel::auth::page(home)]
-pub async fn index(Authenticated(user): Authenticated<User>) -> laravel::Result<Page> {
+pub async fn index(
+    Authenticated(user): Authenticated<User>,
+    Query(filters): Query<TodoFilters>,
+) -> laravel::Result<Page> {
+    let total = user.todos().count().await?;
+    let completed = user.todos().filter(Todo::completed.eq(true)).count().await?;
+
     let todos = user
         .todos()
+        .when_some(filters.status, |query, status| {
+            query.filter(Todo::completed.eq(matches!(status, Status::Completed)))
+        })
         .order_by(Todo::created_at.desc())
-        .paginate(25)
-        .await?;
+        .paginate(10)
+        .await?
+        .with_query_string();
 
-    Ok(inertia::render("Todos/Index", props! { todos }))
+    Ok(inertia::render(
+        "Todos/Index",
+        props! { todos, total, completed, status => filters.status },
+    ))
 }
 
 pub async fn store(
@@ -39,6 +65,8 @@ pub async fn store(
     Valid(input): Valid<NewTodo>,
 ) -> laravel::Result<Redirect> {
     create!(Todo { user: &user, ..input }).await?;
+
+    inertia::flash("toast", "Todo added.")?;
 
     Ok(redirect!(index))
 }
@@ -52,7 +80,7 @@ pub async fn update(
 
     update!(todo { ..input }).await?;
 
-    Ok(redirect!(index))
+    Ok(Redirect::back())
 }
 
 pub async fn destroy(user: Authenticated<User>, todo: Todo) -> laravel::Result<Redirect> {
@@ -60,5 +88,7 @@ pub async fn destroy(user: Authenticated<User>, todo: Todo) -> laravel::Result<R
 
     todo.delete().await?;
 
-    Ok(redirect!(index))
+    inertia::flash("toast", "Todo deleted.")?;
+
+    Ok(Redirect::back())
 }

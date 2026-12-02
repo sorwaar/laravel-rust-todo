@@ -1,87 +1,72 @@
 import { Form, Link } from '@inertiajs/react';
 
+import { Button, FieldError, Label, TextInput } from '../../components/ui';
+import { GuestLayout } from '../../layouts/GuestLayout';
+
 export default function Register() {
     return (
-        <div className="flex min-h-screen items-center justify-center bg-white px-6 text-[#1b1b18]">
-            <div className="w-full max-w-sm">
-                <h1 className="mb-6 text-xl font-semibold">Create an account</h1>
-
-                <Form action="/register" method="post" className="space-y-4">
-                    {({ errors, processing }) => (
-                        <>
-                            <div>
-                                <label htmlFor="name" className="block text-sm font-medium">
-                                    Name
-                                </label>
-                                <input
-                                    id="name"
-                                    name="name"
-                                    type="text"
-                                    autoComplete="name"
-                                    className="mt-1 w-full rounded-md border border-[#1b1b18]/15 px-3 py-2 text-sm"
-                                />
-                                {errors.name && <p className="mt-1 text-sm text-red-600">{errors.name}</p>}
-                            </div>
-
-                            <div>
-                                <label htmlFor="email" className="block text-sm font-medium">
-                                    Email
-                                </label>
-                                <input
-                                    id="email"
-                                    name="email"
-                                    type="email"
-                                    autoComplete="email"
-                                    className="mt-1 w-full rounded-md border border-[#1b1b18]/15 px-3 py-2 text-sm"
-                                />
-                                {errors.email && <p className="mt-1 text-sm text-red-600">{errors.email}</p>}
-                            </div>
-
-                            <div>
-                                <label htmlFor="password" className="block text-sm font-medium">
-                                    Password
-                                </label>
-                                <input
-                                    id="password"
-                                    name="password"
-                                    type="password"
-                                    autoComplete="new-password"
-                                    className="mt-1 w-full rounded-md border border-[#1b1b18]/15 px-3 py-2 text-sm"
-                                />
-                                {errors.password && <p className="mt-1 text-sm text-red-600">{errors.password}</p>}
-                            </div>
-
-                            <div>
-                                <label htmlFor="password_confirmation" className="block text-sm font-medium">
-                                    Confirm password
-                                </label>
-                                <input
-                                    id="password_confirmation"
-                                    name="password_confirmation"
-                                    type="password"
-                                    autoComplete="new-password"
-                                    className="mt-1 w-full rounded-md border border-[#1b1b18]/15 px-3 py-2 text-sm"
-                                />
-                            </div>
-
-                            <button
-                                type="submit"
-                                disabled={processing}
-                                className="w-full rounded-md bg-[#1b1b18] px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
-                            >
-                                {processing ? 'Creating account...' : 'Register'}
-                            </button>
-                        </>
-                    )}
-                </Form>
-
-                <p className="mt-6 text-sm text-[#706f6c]">
+        <GuestLayout
+            title="Create your account"
+            footer={
+                <>
                     Already have an account?{' '}
-                    <Link href="/login" className="font-medium text-[#1b1b18] underline">
+                    <Link href="/login" className="font-medium text-indigo-600 hover:text-indigo-500">
                         Log in
                     </Link>
-                </p>
-            </div>
-        </div>
+                </>
+            }
+        >
+            <Form action="/register" method="post" className="space-y-5">
+                {({ errors, processing }) => (
+                    <>
+                        <div>
+                            <Label htmlFor="name">Name</Label>
+                            <TextInput
+                                id="name"
+                                name="name"
+                                type="text"
+                                autoComplete="name"
+                                autoFocus
+                                invalid={!!errors.name}
+                            />
+                            <FieldError>{errors.name}</FieldError>
+                        </div>
+
+                        <div>
+                            <Label htmlFor="email">Email</Label>
+                            <TextInput
+                                id="email"
+                                name="email"
+                                type="email"
+                                autoComplete="email"
+                                invalid={!!errors.email}
+                            />
+                            <FieldError>{errors.email}</FieldError>
+                        </div>
+
+                        <div>
+                            <Label htmlFor="password">Password</Label>
+                            <TextInput
+                                id="password"
+                                name="password"
+                                type="password"
+                                autoComplete="new-password"
+                                invalid={!!errors.password}
+                            />
+                            <FieldError>{errors.password}</FieldError>
+                        </div>
+
+                        <div>
+                            <Label htmlFor="password_confirmation">Confirm password</Label>
+                            <TextInput id="password_confirmation" name="password_confirmation" type="password" autoComplete="new-password" />
+                        </div>
+
+                        <Button type="submit" disabled={processing} className="w-full">
+                            {processing ? 'Creating account…' : 'Create account'}
+                        </Button>
+                    </>
+                )}
+            </Form>
+        </GuestLayout>
     );
 }
