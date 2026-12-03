@@ -119,7 +119,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
                     {user && <UserMenu user={user} />}
                 </header>
 
-                <main className="mx-auto max-w-3xl px-6 py-10">{children}</main>
+                <main className="mx-auto max-w-5xl px-6 py-10">{children}</main>
             </div>
         </div>
     );

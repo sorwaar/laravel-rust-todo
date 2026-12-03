@@ -10,7 +10,7 @@ publish = false
 name = "app"
 
 [dependencies]
-laravel-rust = { version = "0.1", features = ["database-sqlite"] }
+laravel-rust = { version = "0.1", features = ["database-mysql"] }
 mimalloc = "0.1"
 rand = "0.10.4"
 serde = { version = "1", features = ["derive"] }

@@ -1,9 +1,12 @@
+use std::time::Instant;
+
 use laravel::auth::Authenticated;
 use laravel::db::{self, col};
 use laravel::inertia::{self, Page, props};
 use serde::Serialize;
 
 use crate::models::User;
+use crate::support::query_log;
 
 #[derive(db::FromRow, Serialize)]
 pub struct CategoryReport {
@@ -15,6 +18,8 @@ pub struct CategoryReport {
 }
 
 pub async fn index(Authenticated(user): Authenticated<User>) -> laravel::Result<Page> {
+    let started_at = Instant::now();
+
     let categories: Vec<CategoryReport> = db::table("categories as c")
         .join("category_todo as ct", col("ct.category_id").eq(col("c.id")))
         .join("todos as t", col("t.id").eq(col("ct.todo_id")))
@@ -37,5 +42,11 @@ pub async fn index(Authenticated(user): Authenticated<User>) -> laravel::Result<
         .count()
         .await?;
 
-    Ok(inertia::render("Reports/Index", props! { categories, uncategorized }))
+    let queries = query_log::drain();
+    let handler_ms = started_at.elapsed().as_secs_f64() * 1000.0;
+
+    Ok(inertia::render(
+        "Reports/Index",
+        props! { categories, uncategorized, queries, handler_ms },
+    ))
 }

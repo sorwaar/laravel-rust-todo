@@ -8,11 +8,12 @@ pub async fn stress() -> laravel::Result<()> {
         .await?
         .expect("run `laravel db:seed` first to create the test user");
 
-    Todo::factory()
-        .count(10_000)
-        .for_(Todo::user, &user)
-        .insert()
-        .await?;
+    let count: usize = std::env::var("STRESS_COUNT")
+        .ok()
+        .and_then(|value| value.parse().ok())
+        .unwrap_or(10_000);
+
+    Todo::factory().count(count).for_(Todo::user, &user).insert().await?;
 
     Ok(())
 }

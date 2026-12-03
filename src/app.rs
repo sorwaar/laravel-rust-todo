@@ -4,6 +4,7 @@ use laravel::{Application, inertia, model};
 use crate::http::middleware::{HandleInertiaRequests, example_middleware};
 use crate::models::User;
 use crate::routes;
+use crate::support::query_log;
 
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
@@ -24,6 +25,11 @@ pub fn configure() -> ApplicationBuilder {
                 web.append(inertia::middleware(HandleInertiaRequests))
                     .append(example_middleware);
             });
+        })
+        .booted(async |_| {
+            query_log::install();
+
+            Ok(())
         })
 }
 
