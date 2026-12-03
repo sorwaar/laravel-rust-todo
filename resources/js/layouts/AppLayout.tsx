@@ -3,6 +3,7 @@ import { type ReactNode, useEffect, useRef, useState } from 'react';
 
 import { Toast } from '../components/Toast';
 import {
+    ChartBarIcon,
     CheckCircleIcon,
     ChevronsLeftIcon,
     ChevronsRightIcon,
@@ -16,7 +17,7 @@ type PageProps = {
     user: { name: string; email: string } | null;
 };
 
-const navItems = [
+const todoNavItems = [
     { label: 'All todos', status: null, icon: ListIcon },
     { label: 'Active', status: 'active', icon: ClockIcon },
     { label: 'Completed', status: 'completed', icon: CheckCircleIcon },
@@ -34,7 +35,9 @@ function initials(name: string) {
 export function AppLayout({ children }: { children: ReactNode }) {
     const page = usePage<PageProps>();
     const { user } = page.props;
-    const currentStatus = new URLSearchParams(page.url.split('?')[1] ?? '').get('status');
+    const [path, query] = page.url.split('?');
+    const currentStatus = new URLSearchParams(query ?? '').get('status');
+    const onTodos = path === '/todos';
     const [mobileOpen, setMobileOpen] = useState(false);
     const [collapsed, setCollapsed] = useState(false);
 
@@ -59,26 +62,30 @@ export function AppLayout({ children }: { children: ReactNode }) {
                 </Link>
 
                 <nav className="mt-6 flex flex-col gap-1">
-                    {navItems.map((item) => {
-                        const active = currentStatus === item.status;
-                        const Icon = item.icon;
+                    {todoNavItems.map((item) => {
+                        const active = onTodos && currentStatus === item.status;
 
                         return (
-                            <Link
+                            <NavLink
                                 key={item.label}
+                                label={item.label}
                                 href={item.status ? `/todos?status=${item.status}` : '/todos'}
-                                title={collapsed ? item.label : undefined}
-                                className={
-                                    active
-                                        ? `flex items-center gap-3 rounded-lg bg-indigo-500/15 px-3 py-2 text-sm font-semibold text-white ring-1 ring-inset ring-indigo-500/20 ${collapsed ? 'lg:justify-center' : ''}`
-                                        : `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-400 hover:bg-white/5 hover:text-slate-200 ${collapsed ? 'lg:justify-center' : ''}`
-                                }
-                            >
-                                <Icon className={active ? 'size-4.5 shrink-0 text-indigo-400' : 'size-4.5 shrink-0'} />
-                                {!collapsed && item.label}
-                            </Link>
+                                icon={item.icon}
+                                active={active}
+                                collapsed={collapsed}
+                            />
                         );
                     })}
+
+                    <div className="my-2 border-t border-white/10" />
+
+                    <NavLink
+                        label="Reports"
+                        href="/reports"
+                        icon={ChartBarIcon}
+                        active={path === '/reports'}
+                        collapsed={collapsed}
+                    />
                 </nav>
 
                 <button
@@ -115,6 +122,35 @@ export function AppLayout({ children }: { children: ReactNode }) {
                 <main className="mx-auto max-w-3xl px-6 py-10">{children}</main>
             </div>
         </div>
+    );
+}
+
+function NavLink({
+    label,
+    href,
+    icon: Icon,
+    active,
+    collapsed,
+}: {
+    label: string;
+    href: string;
+    icon: (props: { className?: string }) => ReactNode;
+    active: boolean;
+    collapsed: boolean;
+}) {
+    return (
+        <Link
+            href={href}
+            title={collapsed ? label : undefined}
+            className={
+                active
+                    ? `flex items-center gap-3 rounded-lg bg-indigo-500/15 px-3 py-2 text-sm font-semibold text-white ring-1 ring-inset ring-indigo-500/20 ${collapsed ? 'lg:justify-center' : ''}`
+                    : `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-400 hover:bg-white/5 hover:text-slate-200 ${collapsed ? 'lg:justify-center' : ''}`
+            }
+        >
+            <Icon className={active ? 'size-4.5 shrink-0 text-indigo-400' : 'size-4.5 shrink-0'} />
+            {!collapsed && label}
+        </Link>
     );
 }
 

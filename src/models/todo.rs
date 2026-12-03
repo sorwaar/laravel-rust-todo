@@ -1,8 +1,8 @@
 use laravel::auth::policy;
-use laravel::model::{BelongsTo, Faker, IntoCreate, create, factory, model};
+use laravel::model::{BelongsTo, BelongsToMany, Faker, IntoCreate, create, factory, model};
 use laravel::time::Timestamp;
 
-use crate::models::User;
+use crate::models::{Category, User};
 
 #[model]
 pub struct Todo {
@@ -17,6 +17,8 @@ pub struct Todo {
 
     #[belongs_to]
     pub user: BelongsTo<User>,
+    #[belongs_to_many]
+    pub categories: BelongsToMany<Category>,
 }
 
 pub struct TodoPolicy;

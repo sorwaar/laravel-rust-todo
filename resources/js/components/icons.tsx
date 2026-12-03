@@ -147,6 +147,14 @@ export function ChevronDownIcon(props: SVGProps<SVGSVGElement>) {
     );
 }
 
+export function ChartBarIcon(props: SVGProps<SVGSVGElement>) {
+    return (
+        <svg viewBox="0 0 20 20" fill="currentColor" {...props}>
+            <path d="M15.5 2a1.5 1.5 0 0 0-1.5 1.5v13a1.5 1.5 0 0 0 3 0v-13A1.5 1.5 0 0 0 15.5 2ZM9.5 6A1.5 1.5 0 0 0 8 7.5v9A1.5 1.5 0 0 0 11 16.5v-9A1.5 1.5 0 0 0 9.5 6Zm-6 5A1.5 1.5 0 0 0 2 12.5v4A1.5 1.5 0 0 0 5 16.5v-4A1.5 1.5 0 0 0 3.5 11Z" />
+        </svg>
+    );
+}
+
 export function MenuIcon(props: SVGProps<SVGSVGElement>) {
     return (
         <svg viewBox="0 0 20 20" fill="currentColor" {...props}>

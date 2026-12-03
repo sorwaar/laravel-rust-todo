@@ -1,7 +1,7 @@
 use laravel::auth::{Authenticate, RedirectIfAuthenticated};
 use laravel::prelude::*;
 
-use crate::http::handlers::{auth, todos, welcome};
+use crate::http::handlers::{auth, reports, todos, welcome};
 
 pub fn routes(route: &mut Router) {
     route.get("/", welcome::show);
@@ -20,6 +20,7 @@ pub fn routes(route: &mut Router) {
         route.post("/todos", todos::store);
         route.put("/todos/{todo}", todos::update);
         route.delete("/todos/{todo}", todos::destroy);
+        route.get("/reports", reports::index);
     });
 
     route.fallback(async || laravel::abort(404));

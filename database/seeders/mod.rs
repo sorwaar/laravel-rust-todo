@@ -1,5 +1,7 @@
+mod categories;
 mod stress;
 
+pub use categories::categories;
 pub use stress::stress;
 
 use laravel::db::seeder;
