@@ -1,3 +1,6 @@
+import { useForm } from '@inertiajs/react';
+
+import { Button } from '../../components/ui';
 import { AppLayout } from '../../layouts/AppLayout';
 
 type CategoryReport = {
@@ -17,25 +20,51 @@ type QueryLogEntry = {
 export default function Index({
     categories,
     uncategorized,
+    refreshed_at: refreshedAt,
     queries,
     handler_ms: handlerMs,
 }: {
     categories: CategoryReport[];
     uncategorized: number;
+    refreshed_at: string | null;
     queries: QueryLogEntry[];
     handler_ms: number;
 }) {
     const assignments = categories.reduce((sum, category) => sum + category.total, 0);
     const busiest = categories[0]?.total ?? 0;
+    const { post, processing } = useForm({});
 
     return (
         <AppLayout>
-            <div className="mb-8">
-                <h1 className="text-2xl font-semibold text-slate-900">Reports</h1>
-                <p className="mt-1 text-sm text-slate-500">
-                    {assignments.toLocaleString()} category assignments across {categories.length} categories, plus{' '}
-                    {uncategorized.toLocaleString()} uncategorized todos.
-                </p>
+            <div className="mb-8 flex items-start justify-between gap-4">
+                <div>
+                    <h1 className="text-2xl font-semibold text-slate-900">Reports</h1>
+                    <p className="mt-1 text-sm text-slate-500">
+                        {categories.length === 0 && uncategorized === 0 ? (
+                            'No report data yet.'
+                        ) : (
+                            <>
+                                {assignments.toLocaleString()} category assignments across {categories.length}{' '}
+                                categories, plus {uncategorized.toLocaleString()} uncategorized todos.
+                            </>
+                        )}
+                        {refreshedAt && (
+                            <span className="text-slate-400">
+                                {' '}
+                                · refreshed {new Date(refreshedAt).toLocaleString()}
+                            </span>
+                        )}
+                    </p>
+                </div>
+
+                <Button
+                    type="button"
+                    variant="secondary"
+                    disabled={processing}
+                    onClick={() => post('/reports/refresh')}
+                >
+                    {processing ? 'Refreshing…' : 'Refresh'}
+                </Button>
             </div>
 
             <div className="flex flex-col gap-6 lg:flex-row lg:items-start">

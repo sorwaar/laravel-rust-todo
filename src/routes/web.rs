@@ -1,4 +1,5 @@
 use laravel::auth::{Authenticate, RedirectIfAuthenticated};
+use laravel::http::middleware::Timeout;
 use laravel::prelude::*;
 
 use crate::http::handlers::{auth, reports, todos, welcome};
@@ -21,6 +22,9 @@ pub fn routes(route: &mut Router) {
         route.put("/todos/{todo}", todos::update);
         route.delete("/todos/{todo}", todos::destroy);
         route.get("/reports", reports::index);
+        route
+            .post("/reports/refresh", reports::refresh)
+            .middleware(Timeout::after(5.minutes()));
     });
 
     route.fallback(async || laravel::abort(404));
