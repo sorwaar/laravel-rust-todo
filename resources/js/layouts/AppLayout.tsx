@@ -30,7 +30,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
     const [sidebarOpen, setSidebarOpen] = useState(false);
 
     return (
-        <div className="min-h-screen bg-slate-50 lg:flex">
+        <div className="min-h-screen bg-slate-50">
             <Toast />
 
             {sidebarOpen && (
@@ -38,7 +38,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
             )}
 
             <aside
-                className={`fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 flex-col bg-slate-900 px-3 py-4 transition-transform lg:static lg:translate-x-0 ${
+                className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-white/10 bg-slate-900 px-3 py-4 transition-transform lg:translate-x-0 ${
                     sidebarOpen ? 'translate-x-0' : '-translate-x-full'
                 }`}
             >
@@ -60,11 +60,11 @@ export function AppLayout({ children }: { children: ReactNode }) {
                                 href={item.status ? `/todos?status=${item.status}` : '/todos'}
                                 className={
                                     active
-                                        ? 'flex items-center gap-3 rounded-lg bg-white/10 px-3 py-2 text-sm font-medium text-white'
+                                        ? 'flex items-center gap-3 rounded-lg bg-indigo-500/15 px-3 py-2 text-sm font-semibold text-white ring-1 ring-inset ring-indigo-500/20'
                                         : 'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-400 hover:bg-white/5 hover:text-slate-200'
                                 }
                             >
-                                <Icon className="size-4.5 shrink-0" />
+                                <Icon className={active ? 'size-4.5 shrink-0 text-indigo-400' : 'size-4.5 shrink-0'} />
                                 {item.label}
                             </Link>
                         );
@@ -95,7 +95,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
                 </div>
             </aside>
 
-            <div className="flex-1 lg:pl-0">
+            <div className="lg:pl-64">
                 <header className="flex items-center gap-3 border-b border-slate-200 bg-white px-4 py-3 lg:hidden">
                     <button
                         type="button"
