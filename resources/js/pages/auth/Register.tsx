@@ -58,7 +58,12 @@ export default function Register() {
 
                         <div>
                             <Label htmlFor="password_confirmation">Confirm password</Label>
-                            <TextInput id="password_confirmation" name="password_confirmation" type="password" autoComplete="new-password" />
+                            <TextInput
+                                id="password_confirmation"
+                                name="password_confirmation"
+                                type="password"
+                                autoComplete="new-password"
+                            />
                         </div>
 
                         <Button type="submit" disabled={processing} className="w-full">

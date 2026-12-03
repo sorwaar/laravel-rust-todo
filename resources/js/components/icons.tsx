@@ -64,3 +64,51 @@ export function CircleIcon(props: SVGProps<SVGSVGElement>) {
         </svg>
     );
 }
+
+export function ListIcon(props: SVGProps<SVGSVGElement>) {
+    return (
+        <svg viewBox="0 0 20 20" fill="currentColor" {...props}>
+            <path
+                fillRule="evenodd"
+                d="M2 4.75A.75.75 0 0 1 2.75 4h14.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 4.75Zm0 5A.75.75 0 0 1 2.75 9h14.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 9.75Zm0 5a.75.75 0 0 1 .75-.75h14.5a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1-.75-.75Z"
+                clipRule="evenodd"
+            />
+        </svg>
+    );
+}
+
+export function ClockIcon(props: SVGProps<SVGSVGElement>) {
+    return (
+        <svg viewBox="0 0 20 20" fill="currentColor" {...props}>
+            <path
+                fillRule="evenodd"
+                d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm.75-13a.75.75 0 0 0-1.5 0v5c0 .199.079.39.22.53l3 3a.75.75 0 1 0 1.06-1.06l-2.78-2.78V5Z"
+                clipRule="evenodd"
+            />
+        </svg>
+    );
+}
+
+export function CheckCircleIcon(props: SVGProps<SVGSVGElement>) {
+    return (
+        <svg viewBox="0 0 20 20" fill="currentColor" {...props}>
+            <path
+                fillRule="evenodd"
+                d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z"
+                clipRule="evenodd"
+            />
+        </svg>
+    );
+}
+
+export function MenuIcon(props: SVGProps<SVGSVGElement>) {
+    return (
+        <svg viewBox="0 0 20 20" fill="currentColor" {...props}>
+            <path
+                fillRule="evenodd"
+                d="M2 4.75A.75.75 0 0 1 2.75 4h14.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 4.75ZM2 10a.75.75 0 0 1 .75-.75h14.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 10Zm0 5.25a.75.75 0 0 1 .75-.75h14.5a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1-.75-.75Z"
+                clipRule="evenodd"
+            />
+        </svg>
+    );
+}

@@ -42,16 +42,15 @@ export default function Index({
 }) {
     const [editingId, setEditingId] = useState<number | null>(null);
     const active = total - completed;
+    const heading = status === 'active' ? 'Active todos' : status === 'completed' ? 'Completed todos' : 'Your todos';
 
     return (
         <AppLayout>
             <div className="mb-8 flex items-center justify-between">
                 <div>
-                    <h1 className="text-2xl font-semibold text-slate-900">Your todos</h1>
+                    <h1 className="text-2xl font-semibold text-slate-900">{heading}</h1>
                     <p className="mt-1 text-sm text-slate-500">
-                        {total === 0
-                            ? 'Nothing on your list yet.'
-                            : `${active} active, ${completed} of ${total} done.`}
+                        {total === 0 ? 'Nothing on your list yet.' : `${active} active, ${completed} of ${total} done.`}
                     </p>
                 </div>
 
@@ -67,9 +66,7 @@ export default function Index({
 
             <NewTodoForm />
 
-            <FilterTabs status={status} />
-
-            <ul className="mt-4 divide-y divide-slate-100 rounded-xl bg-white shadow-sm ring-1 ring-slate-900/5">
+            <ul className="mt-6 divide-y divide-slate-100 rounded-xl bg-white shadow-sm ring-1 ring-slate-900/5">
                 {todos.data.length === 0 && (
                     <li className="px-5 py-10 text-center text-sm text-slate-500">
                         {status ? `No ${status} todos.` : 'No todos yet — add one above.'}
@@ -87,33 +84,6 @@ export default function Index({
 
             <Pagination links={todos.links} />
         </AppLayout>
-    );
-}
-
-function FilterTabs({ status }: { status: Status | null }) {
-    const tabs: { label: string; href: string; active: boolean }[] = [
-        { label: 'All', href: '/todos', active: status === null },
-        { label: 'Active', href: '/todos?status=active', active: status === 'active' },
-        { label: 'Completed', href: '/todos?status=completed', active: status === 'completed' },
-    ];
-
-    return (
-        <div className="mt-6 flex gap-1 border-b border-slate-200">
-            {tabs.map((tab) => (
-                <Link
-                    key={tab.label}
-                    href={tab.href}
-                    preserveScroll
-                    className={
-                        tab.active
-                            ? 'border-b-2 border-indigo-600 px-3 pb-2 text-sm font-medium text-indigo-600'
-                            : 'border-b-2 border-transparent px-3 pb-2 text-sm font-medium text-slate-500 hover:text-slate-700'
-                    }
-                >
-                    {tab.label}
-                </Link>
-            ))}
-        </div>
     );
 }
 
@@ -198,7 +168,13 @@ function TodoRow({ todo, onEdit }: { todo: Todo; onEdit: () => void }) {
             </button>
 
             <div className="min-w-0 flex-1">
-                <p className={todo.completed ? 'truncate text-sm text-slate-400 line-through' : 'truncate text-sm text-slate-900'}>
+                <p
+                    className={
+                        todo.completed
+                            ? 'truncate text-sm text-slate-400 line-through'
+                            : 'truncate text-sm text-slate-900'
+                    }
+                >
                     {todo.title}
                 </p>
                 {todo.description && <p className="mt-0.5 text-sm text-slate-500">{todo.description}</p>}

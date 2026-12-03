@@ -1,15 +1,7 @@
 import { Link } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 
-export function GuestLayout({
-    title,
-    footer,
-    children,
-}: {
-    title: string;
-    footer: ReactNode;
-    children: ReactNode;
-}) {
+export function GuestLayout({ title, footer, children }: { title: string; footer: ReactNode; children: ReactNode }) {
     return (
         <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-6 py-12">
             <div className="w-full max-w-sm">
