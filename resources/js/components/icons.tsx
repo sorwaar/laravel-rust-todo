@@ -101,6 +101,52 @@ export function CheckCircleIcon(props: SVGProps<SVGSVGElement>) {
     );
 }
 
+export function ChevronsLeftIcon(props: SVGProps<SVGSVGElement>) {
+    return (
+        <svg viewBox="0 0 20 20" fill="currentColor" {...props}>
+            <path
+                fillRule="evenodd"
+                d="M12.79 5.23a.75.75 0 0 1 0 1.06L8.832 10.5l3.958 4.21a.75.75 0 1 1-1.09 1.03l-4.5-4.75a.75.75 0 0 1 0-1.03l4.5-4.75a.75.75 0 0 1 1.09.03Z"
+                clipRule="evenodd"
+            />
+            <path
+                fillRule="evenodd"
+                d="M7.79 5.23a.75.75 0 0 1 0 1.06L3.832 10.5l3.958 4.21a.75.75 0 1 1-1.09 1.03l-4.5-4.75a.75.75 0 0 1 0-1.03l4.5-4.75a.75.75 0 0 1 1.09.03Z"
+                clipRule="evenodd"
+            />
+        </svg>
+    );
+}
+
+export function ChevronsRightIcon(props: SVGProps<SVGSVGElement>) {
+    return (
+        <svg viewBox="0 0 20 20" fill="currentColor" {...props}>
+            <path
+                fillRule="evenodd"
+                d="M7.21 14.77a.75.75 0 0 1 0-1.06L11.168 9.5 7.21 5.29a.75.75 0 1 1 1.09-1.03l4.5 4.75a.75.75 0 0 1 0 1.03l-4.5 4.75a.75.75 0 0 1-1.09.03Z"
+                clipRule="evenodd"
+            />
+            <path
+                fillRule="evenodd"
+                d="M12.21 14.77a.75.75 0 0 1 0-1.06L16.168 9.5l-3.958-4.21a.75.75 0 1 1 1.09-1.03l4.5 4.75a.75.75 0 0 1 0 1.03l-4.5 4.75a.75.75 0 0 1-1.09.03Z"
+                clipRule="evenodd"
+            />
+        </svg>
+    );
+}
+
+export function ChevronDownIcon(props: SVGProps<SVGSVGElement>) {
+    return (
+        <svg viewBox="0 0 20 20" fill="currentColor" {...props}>
+            <path
+                fillRule="evenodd"
+                d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z"
+                clipRule="evenodd"
+            />
+        </svg>
+    );
+}
+
 export function MenuIcon(props: SVGProps<SVGSVGElement>) {
     return (
         <svg viewBox="0 0 20 20" fill="currentColor" {...props}>
